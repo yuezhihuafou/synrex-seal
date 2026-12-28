@@ -66,13 +66,13 @@ Plain `git diff` compares the worktree with the index. Here’s what a script re
 SUMMARY blocked=8/8 counterexamples=0 harness_errors=0 controls=8/8
 ```
 
-## What the receipt means
+## Receipt inputs
 
-This is a local consistency check. Trust the test command, runner, Git configuration and receipt storage. Someone who controls them can mint a new pass. A snapshot can miss a write that gets reverted between checks. Use isolation and independent review when the worker is untrusted. There is no approval or merge operation.
+Use a trusted runner, test command and Git configuration. Protect the receipt directory and compare workspace snapshots at test and handoff time.
 
 - The scanner skips `.git`, `node_modules`, `.venv`, `dist` and `build` directories and the receipt itself. Empty directories, external symlink targets, environment variables and services are outside the fingerprint.
 - Other ignored inputs block testing, even if they predate the run. New or modified files containing NUL or exceeding 128 KiB, staged binary diffs and untracked symlinks also block it. The snapshot limit is 4,096 files and 32 MiB. Use a small, dedicated checkout.
-- Git patches carry Git file modes and raw content. Review untracked files for secrets before sharing. The checksum detects corruption and cannot authenticate a sender.
+- Patches preserve Git modes and raw content. Review new files before sharing and verify the checksum after transfer.
 
 Extracted from [Synrex](https://github.com/yuezhihuafou/synrex). Its regressions led to pinning the baseline and comparing bytes during read-only steps. This standalone CLI uses Node built-ins and Git. The [MCP server](integrations/README.md) exposes only status, verification and export.
 
