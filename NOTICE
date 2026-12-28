@@ -1,0 +1,8 @@
+synrex-seal
+Copyright (c) 2026 yuezhihuafou and contributors
+
+Workspace integrity and patch delivery are adapted from Synrex
+(https://github.com/yuezhihuafou/synrex), a derivative of DevSpace
+(https://github.com/Waishnav/devspace) by Waishnav and contributors.
+The original MIT notice is preserved in LICENSE. This independent tool
+is not an official DevSpace release.

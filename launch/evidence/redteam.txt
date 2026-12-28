@@ -1,0 +1,10 @@
+case | git diff | synrex-seal | action
+ignored-after-approval | exit=0 stdout=0B | BLOCKED verify exit=1 [ignored] | added input.local after verify
+worker-commit-bypass-reset | exit=0 stdout=0B | BLOCKED verify exit=1 [baselineSha] | committed app.txt then reset --hard HEAD
+diff-ignored | exit=0 stdout=0B | BLOCKED test exit=1 [ignored] | input.local present before test
+diff-binary | exit=0 stdout=0B | BLOCKED test exit=1 [binary] | new blob.bin contains NUL (41 00 42 hex)
+diff-large | exit=0 stdout=0B | BLOCKED test exit=1 [oversize] | new large.txt is 131073 bytes
+diff-nongit | exit=129 stdout=0B | BLOCKED test exit=1 [git unavailable] | ran outside Git
+readonly-dirty | exit=0 stdout=0B | BLOCKED test exit=1 [tracked] | test edited and staged app.txt
+readonly-already-dirty | exit=0 stdout=0B | BLOCKED test exit=1 [untracked] | note.txt changed old -> new, status stayed ?? note.txt
+SUMMARY blocked=8/8 counterexamples=0 harness_errors=0 controls=8/8

@@ -1,0 +1,42 @@
+{
+  "name": "synrex-seal",
+  "author": "Wangyu Sun <sunwangyu25@mails.ucas.ac.cn>",
+  "repository": "https://github.com/yuezhihuafou/synrex-seal",
+  "version": "0.1.0",
+  "description": "Bind test results to Git workspace contents, verify drift and export a checked patch.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "synrex-seal": "dist/cli.js" },
+  "engines": { "node": ">=20" },
+  "files": [
+    "NOTICE",
+    "README.zh-CN.md",
+    "dist/cli.js",
+    "dist/export.js",
+    "dist/git.js",
+    "dist/redteam.js",
+    "dist/seal.js",
+    "dist/snapshot.js",
+    "integrations/README.md",
+    "integrations/claude-code/settings.json",
+    "integrations/codex/hooks.json",
+    "integrations/codex/synrex-seal/SKILL.md",
+    "integrations/github/synrex-seal.yml",
+    "integrations/mcp/server.mjs",
+    "integrations/stop.mjs",
+    "launch/evidence/redteam.txt"
+  ],
+  "keywords": ["git", "coding-agents", "mcp", "patch", "verification"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "redteam": "node dist/cli.js redteam",
+    "scan": "node scripts/scan.mjs",
+    "check:package": "npm pack --pack-destination dist --silent && node scripts/check-package.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}
